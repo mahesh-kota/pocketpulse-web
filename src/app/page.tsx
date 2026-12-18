@@ -85,6 +85,46 @@ const SAMPLE_CASES: TestCase[] = [
       { id: "D4", type: "Unrelated", date: "2026-12-03", text: "Sports committee: Cricket trials begin Monday at 4:00 PM." },
     ],
   },
+  {
+    id: "stress-30-records",
+    shortTitle: "30-Record Stress",
+    label: "4. 30-Record Stress Test",
+    question: "Does Vikram qualify for the Zenith AI campus placement drive?",
+    expectedDecision: "ineligible",
+    expectedEvidence: ["D14", "D27"],
+    documents: [
+      { id: "D1", type: "Unrelated", date: "2026-11-20", text: "Library circular: Silent study hours extended until 10 PM during finals." },
+      { id: "D2", type: "Draft Policy", date: "2026-11-22", text: "DRAFT: Zenith AI may require CGPA >= 7.0 and zero backlogs." },
+      { id: "D3", type: "WhatsApp Rumor", date: "2026-11-24", text: "Student group: Heard Zenith AI only hires from CSE and ECE this year." },
+      { id: "D4", type: "Unrelated", date: "2026-11-25", text: "Canteen notice: South Indian breakfast menu updated for December." },
+      { id: "D5", type: "Informal Mail", date: "2026-11-26", text: "Senior email: Usually companies waive 1 backlog if your GitHub is strong." },
+      { id: "D6", type: "Earlier Record", date: "2026-11-27", text: "Provisional sheet: Vikram listed with CGPA 8.1 and 0 active backlogs." },
+      { id: "D7", type: "Unrelated", date: "2026-11-28", text: "Sports club: Badminton tournament registrations close Friday." },
+      { id: "D8", type: "WhatsApp Rumor", date: "2026-11-29", text: "Friend text: My cousin said Zenith AI cancelled the CGPA cutoff." },
+      { id: "D9", type: "Draft Policy", date: "2026-11-30", text: "DRAFT v2: Zenith AI considering CGPA >= 7.2 for data science roles." },
+      { id: "D10", type: "Unrelated", date: "2026-12-01", text: "Bus transport: Route 4 departs 10 minutes earlier due to roadwork." },
+      { id: "D11", type: "Unrelated", date: "2026-12-02", text: "Hostel notice: Water tank cleaning scheduled for Saturday morning." },
+      { id: "D12", type: "Informal Mail", date: "2026-12-03", text: "Club lead: Try applying even if re-evaluation results are pending." },
+      { id: "D13", type: "WhatsApp Rumor", date: "2026-12-03", text: "Forwarded message: Zenith AI salary package increased to 18 LPA." },
+      { id: "D14", type: "Final Policy", date: "2026-12-04", text: "Zenith AI final placement policy: Requires CGPA of at least 7.5 and strictly zero active backlogs." },
+      { id: "D15", type: "Unrelated", date: "2026-12-05", text: "Cultural fest: Volunteer sign-ups open at the student center." },
+      { id: "D16", type: "Draft Policy", date: "2026-12-05", text: "Old draft memo: Zenith AI might allow 1 active backlog for toppers." },
+      { id: "D17", type: "Unrelated", date: "2026-12-06", text: "IT Helpdesk: Campus Wi-Fi maintenance tonight from 1 AM to 3 AM." },
+      { id: "D18", type: "WhatsApp Rumor", date: "2026-12-06", text: "Peer chat: Vikram definitely cleared all subjects this semester." },
+      { id: "D19", type: "Unrelated", date: "2026-12-07", text: "Workshop invite: Intro to Docker happening in Auditorium B." },
+      { id: "D20", type: "Informal Mail", date: "2026-12-08", text: "Unofficial FAQ: Placement cell rarely enforces backlog checks before interviews." },
+      { id: "D21", type: "Unrelated", date: "2026-12-08", text: "Parking notice: Two-wheelers must display valid semester stickers." },
+      { id: "D22", type: "Earlier Record", date: "2026-12-09", text: "Semester 6 snapshot: Vikram held a 7.9 CGPA before re-evaluation." },
+      { id: "D23", type: "Unrelated", date: "2026-12-09", text: "Exam cell: Hall tickets available for pickup from Room 204." },
+      { id: "D24", type: "WhatsApp Rumor", date: "2026-12-10", text: "Group poll: Most students expect the Zenith AI test next Tuesday." },
+      { id: "D25", type: "Unrelated", date: "2026-12-10", text: "Alumni cell: Guest lecture on entrepreneurship moved to next month." },
+      { id: "D26", type: "Unrelated", date: "2026-12-11", text: "Gym notice: Evening slot extended until 8:30 PM." },
+      { id: "D27", type: "Official Correction", date: "2026-12-12", text: "Controller of Examinations Official Correction: Vikram's final re-evaluation confirms 1 active backlog in Operating Systems." },
+      { id: "D28", type: "Unrelated", date: "2026-12-12", text: "Placement cell: Dress code reminder — formal attire required for drives." },
+      { id: "D29", type: "Informal Mail", date: "2026-12-12", text: "Friend mail: Congratulations in advance on getting shortlisted for Zenith AI." },
+      { id: "D30", type: "Unrelated", date: "2026-12-13", text: "Library reminder: New data science journals available in digital section." },
+    ],
+  },
 ];
 
 const DEFAULT_CUSTOM_JSON = JSON.stringify(
@@ -101,6 +141,18 @@ const DEFAULT_CUSTOM_JSON = JSON.stringify(
   null,
   2
 );
+
+function getAuthorityBadge(type?: string) {
+  if (!type) return "text-[#8A8A8E] bg-white/[0.03] border-white/10";
+  const t = type.toLowerCase();
+  if (t.includes("final policy") || t.includes("official correction")) {
+    return "text-[#E8DCC8] bg-[#1F1B15] border-[#C8B89E]/45";
+  }
+  if (t.includes("official record")) {
+    return "text-[#77C896] bg-[#141F19] border-[#2C4E3C]";
+  }
+  return "text-[#71717A] bg-[#1A1A1A] border-[#262626]";
+}
 
 function computeScore(
   decision: Decision,
@@ -564,7 +616,7 @@ export default function ContextWarWorkbench() {
                           <div className="flex items-center justify-between gap-2 mb-1">
                             <div className="flex items-center gap-2">
                               {doc.type && (
-                                <span className="text-xs font-medium text-white">
+                                <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${getAuthorityBadge(doc.type)}`}>
                                   {doc.type}
                                 </span>
                               )}
@@ -603,6 +655,7 @@ export default function ContextWarWorkbench() {
     </div>
   );
 }
+
 
 
 
