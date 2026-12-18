@@ -5,6 +5,21 @@
   50% { opacity: 0.45; transform: scale(0.92); }
 }
 
+@keyframes scanLine {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@keyframes verdictReveal {
+  0% { transform: translateY(6px); filter: brightness(0.95); }
+  100% { transform: translateY(0); filter: brightness(1); }
+}
+
+@keyframes sheenSweep {
+  0% { transform: translateX(-140%) skewX(-20deg); }
+  100% { transform: translateX(260%) skewX(-20deg); }
+}
+
 html, body {
   background-color: #080808;
   color: #F4F4F5;
@@ -17,9 +32,66 @@ html, body {
 .obsidian-card {
   background-color: #121212;
   border: 1px solid #242424;
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .obsidian-card:hover {
-  border-color: #363636;
+  border-color: rgba(200, 184, 158, 0.35);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7),
+              0 0 0 1px rgba(200, 184, 158, 0.08);
+  transform: translateY(-1px);
+}
+
+.verdict-reveal {
+  animation: verdictReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scan-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 184, 158, 0.12),
+    transparent
+  );
+  animation: scanLine 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-20deg);
+}
+
+.btn-sheen:hover::after {
+  animation: sheenSweep 0.75s ease forwards;
+}
+
+.cited-glow {
+  box-shadow: 0 0 24px -6px rgba(119, 200, 150, 0.28);
 }

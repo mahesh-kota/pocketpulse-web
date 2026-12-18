@@ -326,7 +326,7 @@ export default function ContextWarWorkbench() {
             <button
               onClick={runEvaluation}
               disabled={loading}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E8DCC8] hover:bg-[#F3E9D8] text-[#111111] text-sm font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
+              className="btn-sheen inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E8DCC8] hover:bg-[#F3E9D8] text-[#111111] text-sm font-semibold transition-all duration-200 hover:scale-[1.03] active:scale-[0.97] disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
             >
               {loading ? (
                 <>
@@ -393,7 +393,7 @@ export default function ContextWarWorkbench() {
                     <span className="text-sm">Auditing policy & records...</span>
                   </div>
                 ) : result ? (
-                  <div className="space-y-3">
+                  <div className="space-y-3 verdict-reveal">
                     <span
                       className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold uppercase tracking-wider border ${decisionBadge[result.decision].pill}`}
                     >
@@ -521,7 +521,7 @@ export default function ContextWarWorkbench() {
                   Click <span className="text-[#C8B89E]">Run Verification</span> to parse and inspect your custom packet records.
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-3 verdict-reveal">
                   {displayedDocs.map((doc) => {
                     const isCited = result?.evidence.includes(String(doc.id));
                     return (
@@ -529,8 +529,8 @@ export default function ContextWarWorkbench() {
                         key={doc.id}
                         className={`rounded-2xl p-4 border transition-all duration-300 flex items-start gap-4 ${
                           isCited
-                            ? "bg-[#141F19] border-[#2C4E3C]"
-                            : "bg-[#171717] border-[#242424] hover:border-[#343434]"
+                            ? "bg-[#141F19] border-[#2C4E3C] cited-glow verdict-reveal"
+                            : "bg-[#171717] border-[#242424] hover:border-[#3A342B] ${loading ? "scan-sweep" : ""}"
                         }`}
                       >
                         <div
@@ -586,3 +586,4 @@ export default function ContextWarWorkbench() {
     </div>
   );
 }
+
