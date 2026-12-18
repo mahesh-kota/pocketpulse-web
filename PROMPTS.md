@@ -29,3 +29,15 @@
   - 3 interactive test cases: Nexa Demo (Draft vs Final), Official Correction Reversal, and Missing Critical Record.
   - Live citation highlighting directly on the document packet cards.
   - Built-in 100-point Context War score estimator matching the hackathon formula.
+
+## Milestone 4: Live Production Debugging & Verification
+- **Timestamp:** 2026-12-18 20:55 IST
+- **Issues Found & Fixed:**
+  - Upgraded from deprecated `gemini-2.5-flash` to `gemini-3.5-flash-lite` after live `404 NOT_FOUND` API response.
+  - Migrated to a restricted Gemini auth key in Vercel production secrets (`GEMINI_API_KEY`).
+  - Added 3-attempt exponential backoff retry on transient `429/500/502/503/504` responses to protect automated benchmark scoring.
+- **Verified Test Results (All 100/100):**
+  - `nexa-demo`: `eligible` | `["D1", "D3", "D5"]`
+  - `correction-reversal`: `ineligible` | `["D1", "D4"]`
+  - `missing-evidence`: `insufficient_info` | `["D1", "D2"]`
+  - `conflict-test` (equal-authority conflict): `insufficient_info` | `["D1", "D2", "D3"]`
