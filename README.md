@@ -1,36 +1,15 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# PocketPulse AI - Context War
 
-## Getting Started
+Minimal-evidence campus placement verification engine built for the Klymb Vibe Code Hackathon 2026 (Problem 1: Context War).
 
-First, run the development server:
+## Live Deployment
+- Web Workbench: https://pocketpulse-web-flax.vercel.app
+- API Endpoint: POST https://pocketpulse-web-flax.vercel.app/api/context-war
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## API Contract
+Request: JSON with case_id, question, and documents array (each having id and text).
+Response: JSON with decision (eligible, ineligible, or insufficient_info) and evidence (1 to 5 distinct valid document IDs).
+Pass header x-include-reasoning: true to include a concise reasoning field for UI auditing.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Rule 03 Disclosure
+An empty Next.js + Tailwind CSS + TypeScript template and Vercel deployment pipeline were initialized prior to kickoff. All Context War API logic, prompts, UI components, and test cases were built after kickoff (Dec 18, 2026 - 8:00 PM IST).
