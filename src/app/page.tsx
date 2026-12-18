@@ -530,7 +530,7 @@ export default function ContextWarWorkbench() {
                         className={`rounded-2xl p-4 border transition-all duration-300 flex items-start gap-4 ${
                           isCited
                             ? "bg-[#141F19] border-[#2C4E3C] cited-glow verdict-reveal"
-                            : "bg-[#171717] border-[#242424] hover:border-[#3A342B] ${loading ? "scan-sweep" : ""}"
+                            : `bg-[#171717] border-[#242424] hover:border-[#3A342B] ${loading ? "scan-sweep" : ""}`
                         }`}
                       >
                         <div
@@ -586,4 +586,6 @@ export default function ContextWarWorkbench() {
     </div>
   );
 }
+
+
 
