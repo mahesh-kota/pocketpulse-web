@@ -43,7 +43,7 @@ const SAMPLE_CASES: TestCase[] = [
   {
     id: "nexa-demo",
     shortTitle: "Nexa Demo",
-    label: "1. Nexa Demo (Draft vs Final)",
+    label: "1. Nexa Demo",
     question: "Does Asha qualify for the Nexa campus placement drive?",
     expectedDecision: "eligible",
     expectedEvidence: ["D1", "D3", "D5"],
@@ -59,7 +59,7 @@ const SAMPLE_CASES: TestCase[] = [
   {
     id: "correction-reversal",
     shortTitle: "Correction",
-    label: "2. Official Correction Reversal",
+    label: "2. Correction Reversal",
     question: "Is Rohan eligible for the Vertex Cloud Systems drive?",
     expectedDecision: "ineligible",
     expectedEvidence: ["D1", "D4"],
@@ -74,7 +74,7 @@ const SAMPLE_CASES: TestCase[] = [
   {
     id: "missing-evidence",
     shortTitle: "Missing Record",
-    label: "3. Missing Critical Record",
+    label: "3. Missing Record",
     question: "Does Meera qualify for the Orion FinTech placement drive?",
     expectedDecision: "insufficient_info",
     expectedEvidence: ["D1", "D2"],
@@ -203,6 +203,16 @@ export default function ContextWarWorkbench() {
     } finally {
       setLoading(false);
     }
+  }
+
+  function copyCurl() {
+    const sample = activeCase
+      ? { case_id: activeCase.id, question: activeCase.question, documents: activeCase.documents }
+      : JSON.parse(customJson || "{}");
+    const cmd = `curl -X POST https://pocketpulse-web-flax.vercel.app/api/context-war -H "Content-Type: application/json" -d '${JSON.stringify(sample).replace(/'/g, "'\\''")}'`;
+    navigator.clipboard.writeText(cmd);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
   }
 
   function copyJson() {
@@ -465,6 +475,13 @@ export default function ContextWarWorkbench() {
                     {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     {copied ? "Copied" : "Copy"}
                   </button>
+                  <button
+                    onClick={copyCurl}
+                    className="ml-3 text-xs text-[#8A8A8E] hover:text-[#E8DCC8] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  >
+                    <Code2 className="w-3.5 h-3.5" />
+                    cURL
+                  </button>
                 </div>
                 <pre className="p-5 text-xs font-mono text-[#77C896] overflow-x-auto bg-[#0D0D0D]">
                   {JSON.stringify(
@@ -586,6 +603,7 @@ export default function ContextWarWorkbench() {
     </div>
   );
 }
+
 
 
 
