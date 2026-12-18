@@ -100,7 +100,7 @@ RULES (FOLLOW EXACTLY):
    - Ignore misleading, informal, rumor, or unrelated messages.
 3. Decision logic:
    - "eligible": ALL required final criteria are clearly proven met by authoritative records.
-   - "ineligible": At least ONE required final criterion is clearly proven violated (a single proven disqualifier is enough).
+   - "ineligible": At least ONE required final criterion is clearly proven violated with NO contradicting equal-authority record (a single uncontested disqualifier is enough).
    - "insufficient_info": Required evidence is missing, unverified, or two records of equal authority directly conflict.
 4. Evidence minimization (CRITICAL FOR SCORING):
    - Return the SMALLEST set of distinct document IDs that strictly proves your decision.
@@ -180,5 +180,6 @@ ${normalized.map((d) => d.line).join("\n")}`;
     );
   }
 }
+
 
 
