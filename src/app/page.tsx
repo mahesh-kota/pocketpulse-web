@@ -59,7 +59,7 @@ const SAMPLE_CASES: TestCase[] = [
   {
     id: "correction-reversal",
     shortTitle: "Correction",
-    label: "2. Correction Reversal",
+    label: "2. Correction",
     question: "Is Rohan eligible for the Vertex Cloud Systems drive?",
     expectedDecision: "ineligible",
     expectedEvidence: ["D1", "D4"],
@@ -88,7 +88,7 @@ const SAMPLE_CASES: TestCase[] = [
   {
     id: "stress-30-records",
     shortTitle: "30-Record Stress",
-    label: "4. 30-Record Stress Test",
+    label: "4. 30-Record Stress",
     question: "Does Vikram qualify for the Zenith AI campus placement drive?",
     expectedDecision: "ineligible",
     expectedEvidence: ["D14", "D27"],
@@ -406,12 +406,12 @@ export default function ContextWarWorkbench() {
         </header>
 
         {/* Case Switcher Pills */}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap md:flex-nowrap gap-2 overflow-x-auto pb-1">
           {SAMPLE_CASES.map((tc, idx) => (
             <button
               key={tc.id}
               onClick={() => { setSelectedIdx(idx); setResult(null); setError(null); }}
-              className={`px-4 py-2 rounded-full text-xs font-medium border transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 idx === selectedIdx
                   ? "bg-[#1C1A17] text-[#E8DCC8] border-[#C8B89E]/50"
                   : "bg-[#121212] text-[#8A8A8E] border-[#242424] hover:text-white hover:border-[#3A3A3A]"
@@ -422,7 +422,7 @@ export default function ContextWarWorkbench() {
           ))}
           <button
             onClick={() => { setSelectedIdx(-1); setResult(null); setError(null); }}
-            className={`px-4 py-2 rounded-full text-xs font-medium border inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium border inline-flex items-center gap-1.5 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               isCustom
                 ? "bg-[#1C1A17] text-[#E8DCC8] border-[#C8B89E]/50"
                 : "bg-[#121212] text-[#8A8A8E] border-[#242424] hover:text-white hover:border-[#3A3A3A]"
@@ -655,6 +655,7 @@ export default function ContextWarWorkbench() {
     </div>
   );
 }
+
 
 
 
