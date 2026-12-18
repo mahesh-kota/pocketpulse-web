@@ -121,21 +121,29 @@ QUESTION: ${question}
 RECORDS:
 ${normalized.map((d) => d.line).join("\n")}`;
 
-    const geminiRes = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-          generationConfig: {
-            temperature: 0,
-            responseMimeType: "application/json",
-          },
-        }),
-      }
-    );
+    let geminiRes: Response | null = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      geminiRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: "user", parts: [{ text: userPrompt }] }],
+            generationConfig: {
+              temperature: 0,
+              responseMimeType: "application/json",
+            },
+          }),
+        }
+      );
+      if (geminiRes.ok || ![429, 500, 502, 503, 504].includes(geminiRes.status)) break;
+      await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+    }
+    if (!geminiRes) {
+      return NextResponse.json({ error: "No response from Gemini API" }, { status: 502 });
+    }
 
     if (!geminiRes.ok) {
       const errText = await geminiRes.text();
@@ -172,4 +180,5 @@ ${normalized.map((d) => d.line).join("\n")}`;
     );
   }
 }
+
 
