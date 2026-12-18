@@ -13,6 +13,7 @@ import {
   Sparkles,
   Loader2,
   ChevronRight,
+  Code2,
 } from "lucide-react";
 
 type Decision = "eligible" | "ineligible" | "insufficient_info";
@@ -22,7 +23,8 @@ interface DocRecord {
   title?: string;
   type?: string;
   date?: string;
-  text: string;
+  text?: string;
+  content?: string;
 }
 
 interface TestCase {
@@ -79,6 +81,21 @@ const SAMPLE_CASES: TestCase[] = [
   },
 ];
 
+const DEFAULT_CUSTOM_JSON = JSON.stringify(
+  {
+    case_id: "custom-judge-test",
+    question: "Does Kabir qualify for the Atlas Data drive?",
+    documents: [
+      { id: "D1", type: "Final Policy", text: "Atlas Data final policy: Requires CGPA >= 7.5 and zero active backlogs." },
+      { id: "D2", type: "Official Record", date: "2026-12-12", text: "Registrar Portal: Kabir has CGPA 7.8 and zero active backlogs." },
+      { id: "D3", type: "Official Record", date: "2026-12-12", text: "Controller of Exams Sheet: Kabir has 1 active backlog in Networks." },
+      { id: "D4", type: "Unrelated", text: "Cafeteria notice: Closed for maintenance on Sunday." },
+    ],
+  },
+  null,
+  2
+);
+
 function computeScore(
   decision: Decision,
   submitted: string[],
@@ -98,8 +115,13 @@ function computeScore(
 }
 
 export default function ContextWarWorkbench() {
-  const [selectedIdx, setSelectedIdx] = useState(0);
-  const activeCase = SAMPLE_CASES[selectedIdx];
+  const [selectedIdx, setSelectedIdx] = useState<number>(0);
+  const isCustom = selectedIdx === -1;
+  const activeCase = isCustom ? null : SAMPLE_CASES[selectedIdx];
+
+  const [customJson, setCustomJson] = useState(DEFAULT_CUSTOM_JSON);
+  const [parsedCustomDocs, setParsedCustomDocs] = useState<DocRecord[]>([]);
+  const [parsedCustomQuestion, setParsedCustomQuestion] = useState<string>("");
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -115,6 +137,40 @@ export default function ContextWarWorkbench() {
     setLoading(true);
     setError(null);
     const start = performance.now();
+
+    let payload: { case_id?: string; question: string; documents: DocRecord[] };
+
+    if (isCustom) {
+      try {
+        const parsed = JSON.parse(customJson);
+        if (!parsed.question || !Array.isArray(parsed.documents) || parsed.documents.length === 0) {
+          setError("Custom JSON must include 'question' and a non-empty 'documents' array.");
+          setLoading(false);
+          return;
+        }
+        payload = {
+          case_id: parsed.case_id ?? parsed.caseId ?? "custom-case",
+          question: String(parsed.question),
+          documents: parsed.documents,
+        };
+        setParsedCustomDocs(parsed.documents);
+        setParsedCustomQuestion(String(parsed.question));
+      } catch {
+        setError("Invalid JSON syntax. Please check commas, quotes, and brackets.");
+        setLoading(false);
+        return;
+      }
+    } else if (activeCase) {
+      payload = {
+        case_id: activeCase.id,
+        question: activeCase.question,
+        documents: activeCase.documents,
+      };
+    } else {
+      setLoading(false);
+      return;
+    }
+
     try {
       const res = await fetch("/api/context-war", {
         method: "POST",
@@ -122,11 +178,7 @@ export default function ContextWarWorkbench() {
           "Content-Type": "application/json",
           "x-include-reasoning": "true",
         },
-        body: JSON.stringify({
-          case_id: activeCase.id,
-          question: activeCase.question,
-          documents: activeCase.documents,
-        }),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -156,14 +208,16 @@ export default function ContextWarWorkbench() {
     setTimeout(() => setCopied(false), 1800);
   }
 
-  const score = result
-    ? computeScore(
-        result.decision,
-        result.evidence,
-        activeCase.expectedDecision,
-        activeCase.expectedEvidence
-      )
-    : null;
+  const displayedDocs = isCustom ? parsedCustomDocs : activeCase?.documents ?? [];
+  const score =
+    result && activeCase
+      ? computeScore(
+          result.decision,
+          result.evidence,
+          activeCase.expectedDecision,
+          activeCase.expectedEvidence
+        )
+      : null;
 
   const badgeStyles: Record<Decision, string> = {
     eligible: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
@@ -173,7 +227,6 @@ export default function ContextWarWorkbench() {
 
   return (
     <div className="min-h-screen bg-[#09090B] text-[#FAFAFA] font-sans selection:bg-blue-500/30">
-      {/* Header */}
       <header className="border-b border-[#27272A] bg-[#09090B]/90 backdrop-blur sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -200,7 +253,6 @@ export default function ContextWarWorkbench() {
       </header>
 
       <main className="max-w-6xl mx-auto px-6 py-8 space-y-6">
-        {/* Case Selector */}
         <section className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#111113] border border-[#27272A] rounded-xl p-4">
           <div className="flex flex-wrap gap-2">
             {SAMPLE_CASES.map((tc, idx) => (
@@ -211,7 +263,7 @@ export default function ContextWarWorkbench() {
                   setResult(null);
                   setError(null);
                 }}
-                className={`px-3.5 py-2 rounded-lg text-xs font-medium transition border ${
+                className={`px-3.5 py-2 rounded-lg text-xs font-medium transition border cursor-pointer ${
                   idx === selectedIdx
                     ? "bg-blue-500/15 text-blue-300 border-blue-500/40"
                     : "bg-[#18181B] text-[#A1A1AA] border-[#27272A] hover:text-white hover:border-[#3F3F46]"
@@ -220,6 +272,21 @@ export default function ContextWarWorkbench() {
                 {tc.label}
               </button>
             ))}
+            <button
+              onClick={() => {
+                setSelectedIdx(-1);
+                setResult(null);
+                setError(null);
+              }}
+              className={`px-3.5 py-2 rounded-lg text-xs font-medium transition border inline-flex items-center gap-1.5 cursor-pointer ${
+                isCustom
+                  ? "bg-purple-500/15 text-purple-300 border-purple-500/40"
+                  : "bg-[#18181B] text-[#A1A1AA] border-[#27272A] hover:text-white hover:border-[#3F3F46]"
+              }`}
+            >
+              <Code2 className="w-3.5 h-3.5" />
+              Custom JSON
+            </button>
           </div>
 
           <button
@@ -241,76 +308,114 @@ export default function ContextWarWorkbench() {
           </button>
         </section>
 
-        {/* Question Banner */}
-        <div className="bg-[#111113] border border-[#27272A] rounded-xl p-5 flex items-start gap-3">
-          <Sparkles className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
-          <div>
-            <p className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1AA]">
-              Case Question · {activeCase.id}
-            </p>
-            <p className="text-base font-medium text-white mt-1">{activeCase.question}</p>
+        {!isCustom && activeCase && (
+          <div className="bg-[#111113] border border-[#27272A] rounded-xl p-5 flex items-start gap-3">
+            <Sparkles className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1AA]">
+                Case Question · {activeCase.id}
+              </p>
+              <p className="text-base font-medium text-white mt-1">{activeCase.question}</p>
+            </div>
           </div>
-        </div>
+        )}
+
+        {isCustom && parsedCustomQuestion && (
+          <div className="bg-[#111113] border border-purple-500/30 rounded-xl p-5 flex items-start gap-3">
+            <Code2 className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
+            <div>
+              <p className="text-[11px] font-mono uppercase tracking-wider text-purple-300">
+                Custom Packet Question
+              </p>
+              <p className="text-base font-medium text-white mt-1">{parsedCustomQuestion}</p>
+            </div>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left: Document Packet */}
           <div className="lg:col-span-7 space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA] flex items-center gap-2">
-                <FileText className="w-4 h-4" />
-                Document Packet ({activeCase.documents.length} records)
-              </h2>
-              <span className="text-xs text-[#71717A]">Max 5 distinct citations allowed</span>
-            </div>
+            {isCustom && (
+              <div className="space-y-2 mb-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA] flex items-center gap-2">
+                    <Code2 className="w-4 h-4 text-purple-400" />
+                    Paste Any Context War JSON Payload
+                  </h2>
+                  <span className="text-[11px] font-mono text-[#71717A]">
+                    Supports 30+ document packets
+                  </span>
+                </div>
+                <textarea
+                  value={customJson}
+                  onChange={(e) => setCustomJson(e.target.value)}
+                  rows={12}
+                  spellCheck={false}
+                  className="w-full rounded-xl bg-[#111113] border border-[#27272A] focus:border-purple-500/50 focus:outline-none p-4 font-mono text-xs text-[#E4E4E7] leading-relaxed"
+                />
+              </div>
+            )}
 
-            <div className="space-y-2.5">
-              {activeCase.documents.map((doc) => {
-                const isCited = result?.evidence.includes(doc.id);
-                return (
-                  <div
-                    key={doc.id}
-                    className={`rounded-xl border p-4 transition ${
-                      isCited
-                        ? "bg-emerald-500/10 border-emerald-500/40 ring-1 ring-emerald-500/20"
-                        : "bg-[#111113] border-[#27272A]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className={`font-mono text-xs font-semibold px-2 py-0.5 rounded border ${
-                            isCited
-                              ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                              : "bg-[#18181B] text-[#E4E4E7] border-[#27272A]"
-                          }`}
-                        >
-                          {doc.id}
-                        </span>
-                        {doc.type && (
-                          <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#18181B] text-[#A1A1AA] border border-[#27272A]">
-                            {doc.type}
-                          </span>
-                        )}
+            {displayedDocs.length > 0 && (
+              <>
+                <div className="flex items-center justify-between">
+                  <h2 className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA] flex items-center gap-2">
+                    <FileText className="w-4 h-4" />
+                    Document Packet ({displayedDocs.length} records)
+                  </h2>
+                  <span className="text-xs text-[#71717A]">Max 5 distinct citations allowed</span>
+                </div>
+
+                <div className="space-y-2.5">
+                  {displayedDocs.map((doc) => {
+                    const isCited = result?.evidence.includes(String(doc.id));
+                    return (
+                      <div
+                        key={doc.id}
+                        className={`rounded-xl border p-4 transition ${
+                          isCited
+                            ? "bg-emerald-500/10 border-emerald-500/40 ring-1 ring-emerald-500/20"
+                            : "bg-[#111113] border-[#27272A]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1.5">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`font-mono text-xs font-semibold px-2 py-0.5 rounded border ${
+                                isCited
+                                  ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+                                  : "bg-[#18181B] text-[#E4E4E7] border-[#27272A]"
+                              }`}
+                            >
+                              {doc.id}
+                            </span>
+                            {doc.type && (
+                              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#18181B] text-[#A1A1AA] border border-[#27272A]">
+                                {doc.type}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {doc.date && (
+                              <span className="text-[11px] font-mono text-[#71717A]">{doc.date}</span>
+                            )}
+                            {isCited && (
+                              <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
+                                <CheckCircle2 className="w-3.5 h-3.5" /> CITED
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <p className="text-sm text-[#D4D4D8] leading-relaxed">
+                          {doc.text ?? doc.content ?? JSON.stringify(doc)}
+                        </p>
                       </div>
-                      <div className="flex items-center gap-2">
-                        {doc.date && (
-                          <span className="text-[11px] font-mono text-[#71717A]">{doc.date}</span>
-                        )}
-                        {isCited && (
-                          <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
-                            <CheckCircle2 className="w-3.5 h-3.5" /> CITED
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                    <p className="text-sm text-[#D4D4D8] leading-relaxed">{doc.text}</p>
-                  </div>
-                );
-              })}
-            </div>
+                    );
+                  })}
+                </div>
+              </>
+            )}
           </div>
 
-          {/* Right: Verdict & Score */}
           <div className="lg:col-span-5 space-y-4">
             <h2 className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA] flex items-center gap-2">
               <ChevronRight className="w-4 h-4" />
@@ -375,8 +480,7 @@ export default function ContextWarWorkbench() {
                   )}
                 </div>
 
-                {/* Live Score Breakdown */}
-                {score && (
+                {score && activeCase && (
                   <div className="rounded-xl border border-[#27272A] bg-[#111113] p-5 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-mono text-[#A1A1AA]">
@@ -403,7 +507,6 @@ export default function ContextWarWorkbench() {
                   </div>
                 )}
 
-                {/* Strict JSON Payload */}
                 <div className="rounded-xl border border-[#27272A] bg-[#111113] overflow-hidden">
                   <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#27272A] bg-[#18181B]/60">
                     <span className="text-xs font-mono text-[#A1A1AA]">Exact API JSON Response</span>
