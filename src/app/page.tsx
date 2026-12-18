@@ -220,32 +220,32 @@ export default function ContextWarWorkbench() {
       : null;
 
   const badgeStyles: Record<Decision, string> = {
-    eligible: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
-    ineligible: "bg-rose-500/15 text-rose-400 border-rose-500/30",
-    insufficient_info: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+    eligible: "bg-emerald-500/15 text-emerald-300 border-emerald-500/40 shadow-[0_0_20px_rgba(16,185,129,0.2)]",
+    ineligible: "bg-rose-500/15 text-rose-300 border-rose-500/40 shadow-[0_0_20px_rgba(244,63,94,0.2)]",
+    insufficient_info: "bg-amber-500/15 text-amber-300 border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.2)]",
   };
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-[#FAFAFA] font-sans selection:bg-blue-500/30">
-      <header className="border-b border-[#27272A] bg-[#09090B]/90 backdrop-blur sticky top-0 z-20">
+    <div className="min-h-screen text-[#FAFAFA] font-sans selection:bg-blue-500/30">
+      <header className="border-b border-white/10 bg-[#07070A]/75 backdrop-blur-xl sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-lg bg-blue-500/15 border border-blue-500/30 flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5 text-blue-400" />
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-blue-400/30 flex items-center justify-center shadow-[0_0_20px_rgba(59,130,246,0.25)]">
+              <ShieldCheck className="w-5 h-5 text-blue-300" />
             </div>
             <div>
-              <h1 className="text-sm font-semibold tracking-tight flex items-center gap-2">
-                PocketPulse AI
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#18181B] border border-[#27272A] text-[#A1A1AA]">
+              <h1 className="text-base font-bold tracking-tight flex items-center gap-2">
+                <span className="text-gradient-flow">PocketPulse AI</span>
+                <span className="text-[11px] font-mono font-normal px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[#CBD5E1]">
                   Context War
                 </span>
               </h1>
-              <p className="text-xs text-[#A1A1AA]">
+              <p className="text-xs text-[#94A3B8]">
                 POST <span className="font-mono text-blue-400">/api/context-war</span> · Minimal Evidence Verification Engine
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2 text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-1.5 rounded-full">
+          <div className="flex items-center gap-2 text-xs font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 px-3 py-1.5 rounded-full shadow-[0_0_16px_rgba(16,185,129,0.12)]">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             LIVE API READY
           </div>
@@ -253,7 +253,8 @@ export default function ContextWarWorkbench() {
       </header>
 
       <main className="max-w-6xl mx-auto px-6 py-8 space-y-6">
-        <section className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-[#111113] border border-[#27272A] rounded-xl p-4">
+        {/* Control Bar */}
+        <section className="animate-fade-up flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-4 shadow-2xl">
           <div className="flex flex-wrap gap-2">
             {SAMPLE_CASES.map((tc, idx) => (
               <button
@@ -263,10 +264,10 @@ export default function ContextWarWorkbench() {
                   setResult(null);
                   setError(null);
                 }}
-                className={`px-3.5 py-2 rounded-lg text-xs font-medium transition border cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all duration-200 border cursor-pointer hover:-translate-y-0.5 ${
                   idx === selectedIdx
-                    ? "bg-blue-500/15 text-blue-300 border-blue-500/40"
-                    : "bg-[#18181B] text-[#A1A1AA] border-[#27272A] hover:text-white hover:border-[#3F3F46]"
+                    ? "bg-blue-500/20 text-blue-200 border-blue-400/40 shadow-[0_0_16px_rgba(59,130,246,0.2)]"
+                    : "bg-white/[0.03] text-[#94A3B8] border-white/10 hover:text-white hover:border-white/20"
                 }`}
               >
                 {tc.label}
@@ -278,10 +279,10 @@ export default function ContextWarWorkbench() {
                 setResult(null);
                 setError(null);
               }}
-              className={`px-3.5 py-2 rounded-lg text-xs font-medium transition border inline-flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-medium transition-all duration-200 border inline-flex items-center gap-1.5 cursor-pointer hover:-translate-y-0.5 ${
                 isCustom
-                  ? "bg-purple-500/15 text-purple-300 border-purple-500/40"
-                  : "bg-[#18181B] text-[#A1A1AA] border-[#27272A] hover:text-white hover:border-[#3F3F46]"
+                  ? "bg-purple-500/20 text-purple-200 border-purple-400/40 shadow-[0_0_16px_rgba(168,85,247,0.2)]"
+                  : "bg-white/[0.03] text-[#94A3B8] border-white/10 hover:text-white hover:border-white/20"
               }`}
             >
               <Code2 className="w-3.5 h-3.5" />
@@ -292,7 +293,7 @@ export default function ContextWarWorkbench() {
           <button
             onClick={runEvaluation}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-sm font-medium transition shadow-lg shadow-blue-900/20 cursor-pointer whitespace-nowrap shrink-0"
+            className="btn-glow inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 text-white text-sm font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer whitespace-nowrap shrink-0"
           >
             {loading ? (
               <>
@@ -308,11 +309,12 @@ export default function ContextWarWorkbench() {
           </button>
         </section>
 
+        {/* Active Question Banner */}
         {!isCustom && activeCase && (
-          <div className="bg-[#111113] border border-[#27272A] rounded-xl p-5 flex items-start gap-3">
+          <div key={activeCase.id} className="animate-fade-up bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-5 flex items-start gap-3">
             <Sparkles className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
             <div>
-              <p className="text-[11px] font-mono uppercase tracking-wider text-[#A1A1AA]">
+              <p className="text-[11px] font-mono uppercase tracking-wider text-blue-300/80">
                 Case Question · {activeCase.id}
               </p>
               <p className="text-base font-medium text-white mt-1">{activeCase.question}</p>
@@ -321,8 +323,8 @@ export default function ContextWarWorkbench() {
         )}
 
         {isCustom && parsedCustomQuestion && (
-          <div className="bg-[#111113] border border-purple-500/30 rounded-xl p-5 flex items-start gap-3">
-            <Code2 className="w-5 h-5 text-purple-400 shrink-0 mt-0.5" />
+          <div className="animate-fade-up bg-purple-500/[0.06] backdrop-blur-md border border-purple-400/25 rounded-2xl p-5 flex items-start gap-3">
+            <Code2 className="w-5 h-5 text-purple-300 shrink-0 mt-0.5" />
             <div>
               <p className="text-[11px] font-mono uppercase tracking-wider text-purple-300">
                 Custom Packet Question
@@ -333,24 +335,25 @@ export default function ContextWarWorkbench() {
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Left: Document Packet */}
           <div className="lg:col-span-7 space-y-3">
             {isCustom && (
-              <div className="space-y-2 mb-4">
+              <div className="animate-fade-up space-y-2 mb-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA] flex items-center gap-2">
+                  <h2 className="text-xs font-mono uppercase tracking-wider text-[#94A3B8] flex items-center gap-2">
                     <Code2 className="w-4 h-4 text-purple-400" />
                     Paste Any Context War JSON Payload
                   </h2>
-                  <span className="text-[11px] font-mono text-[#71717A]">
+                  <span className="text-[11px] font-mono text-[#64748B]">
                     Supports 30+ document packets
                   </span>
                 </div>
                 <textarea
                   value={customJson}
                   onChange={(e) => setCustomJson(e.target.value)}
-                  rows={12}
+                  rows={11}
                   spellCheck={false}
-                  className="w-full rounded-xl bg-[#111113] border border-[#27272A] focus:border-purple-500/50 focus:outline-none p-4 font-mono text-xs text-[#E4E4E7] leading-relaxed"
+                  className="w-full rounded-2xl bg-[#0B0B10]/90 border border-white/10 focus:border-purple-400/50 focus:outline-none p-4 font-mono text-xs text-[#E2E8F0] leading-relaxed transition-colors"
                 />
               </div>
             )}
@@ -358,54 +361,55 @@ export default function ContextWarWorkbench() {
             {displayedDocs.length > 0 && (
               <>
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA] flex items-center gap-2">
+                  <h2 className="text-xs font-mono uppercase tracking-wider text-[#94A3B8] flex items-center gap-2">
                     <FileText className="w-4 h-4" />
                     Document Packet ({displayedDocs.length} records)
                   </h2>
-                  <span className="text-xs text-[#71717A]">Max 5 distinct citations allowed</span>
+                  <span className="text-xs text-[#64748B]">Max 5 distinct citations allowed</span>
                 </div>
 
                 <div className="space-y-2.5">
-                  {displayedDocs.map((doc) => {
+                  {displayedDocs.map((doc, i) => {
                     const isCited = result?.evidence.includes(String(doc.id));
                     return (
                       <div
                         key={doc.id}
-                        className={`rounded-xl border p-4 transition ${
+                        style={{ animationDelay: `${i * 45}ms` }}
+                        className={`animate-fade-up rounded-2xl border p-4 transition-all duration-300 ${
                           isCited
-                            ? "bg-emerald-500/10 border-emerald-500/40 ring-1 ring-emerald-500/20"
-                            : "bg-[#111113] border-[#27272A]"
-                        }`}
+                            ? "bg-emerald-500/[0.11] border-emerald-400/45 shadow-[0_0_24px_rgba(16,185,129,0.16)] scale-[1.01]"
+                            : "bg-white/[0.03] border-white/10 hover:border-white/20"
+                        } ${loading ? "scan-shimmer" : ""}`}
                       >
                         <div className="flex items-center justify-between gap-2 mb-1.5">
                           <div className="flex items-center gap-2">
                             <span
-                              className={`font-mono text-xs font-semibold px-2 py-0.5 rounded border ${
+                              className={`font-mono text-xs font-semibold px-2 py-0.5 rounded-md border transition-colors ${
                                 isCited
-                                  ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                                  : "bg-[#18181B] text-[#E4E4E7] border-[#27272A]"
+                                  ? "bg-emerald-500/20 text-emerald-200 border-emerald-400/40"
+                                  : "bg-white/5 text-[#E2E8F0] border-white/10"
                               }`}
                             >
                               {doc.id}
                             </span>
                             {doc.type && (
-                              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#18181B] text-[#A1A1AA] border border-[#27272A]">
+                              <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-white/[0.04] text-[#94A3B8] border border-white/10">
                                 {doc.type}
                               </span>
                             )}
                           </div>
                           <div className="flex items-center gap-2">
                             {doc.date && (
-                              <span className="text-[11px] font-mono text-[#71717A]">{doc.date}</span>
+                              <span className="text-[11px] font-mono text-[#64748B]">{doc.date}</span>
                             )}
                             {isCited && (
-                              <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1">
+                              <span className="text-[11px] font-mono text-emerald-300 flex items-center gap-1 animate-fade-up">
                                 <CheckCircle2 className="w-3.5 h-3.5" /> CITED
                               </span>
                             )}
                           </div>
                         </div>
-                        <p className="text-sm text-[#D4D4D8] leading-relaxed">
+                        <p className="text-sm text-[#CBD5E1] leading-relaxed">
                           {doc.text ?? doc.content ?? JSON.stringify(doc)}
                         </p>
                       </div>
@@ -416,15 +420,16 @@ export default function ContextWarWorkbench() {
             )}
           </div>
 
+          {/* Right: Output Panel */}
           <div className="lg:col-span-5 space-y-4">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-[#A1A1AA] flex items-center gap-2">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-[#94A3B8] flex items-center gap-2">
               <ChevronRight className="w-4 h-4" />
               API Verification Output
             </h2>
 
             {error && (
-              <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300 flex items-start gap-2.5">
-                <XCircle className="w-5 h-5 shrink-0 mt-0.5" />
+              <div className="animate-fade-up rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-sm text-rose-200 flex items-start gap-2.5">
+                <XCircle className="w-5 h-5 shrink-0 mt-0.5 text-rose-400" />
                 <div>
                   <p className="font-medium">Request Failed</p>
                   <p className="text-xs text-rose-200/80 mt-1">{error}</p>
@@ -432,39 +437,48 @@ export default function ContextWarWorkbench() {
               </div>
             )}
 
-            {!result && !error && (
-              <div className="rounded-xl border border-dashed border-[#27272A] bg-[#111113]/50 p-10 text-center">
-                <AlertTriangle className="w-8 h-8 text-[#52525B] mx-auto mb-3" />
-                <p className="text-sm text-[#A1A1AA]">
+            {!result && !error && !loading && (
+              <div className="animate-fade-up rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-10 text-center">
+                <AlertTriangle className="w-8 h-8 text-[#475569] mx-auto mb-3" />
+                <p className="text-sm text-[#94A3B8]">
                   Click <span className="text-white font-medium">Run /api/context-war</span> to execute live Gemini verification and highlight minimal proof citations.
                 </p>
               </div>
             )}
 
-            {result && (
+            {loading && (
+              <div className="animate-fade-up scan-shimmer rounded-2xl border border-blue-400/25 bg-blue-500/[0.05] p-8 text-center">
+                <Loader2 className="w-7 h-7 text-blue-400 animate-spin mx-auto mb-3" />
+                <p className="text-sm font-medium text-blue-200">Scanning records for minimal proof...</p>
+                <p className="text-xs text-[#94A3B8] mt-1">Checking policy authority & conflicts</p>
+              </div>
+            )}
+
+            {result && !loading && (
               <div className="space-y-4">
-                <div className="rounded-xl border border-[#27272A] bg-[#111113] p-5 space-y-4">
+                <div className="animate-fade-up rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-5 space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono text-[#A1A1AA]">DECISION</span>
-                    <span className="text-xs font-mono text-[#71717A]">{result.latencyMs} ms</span>
+                    <span className="text-xs font-mono text-[#94A3B8]">DECISION</span>
+                    <span className="text-xs font-mono text-[#64748B]">{result.latencyMs} ms</span>
                   </div>
                   <div className="flex items-center gap-3">
                     <span
-                      className={`px-3 py-1 rounded-full text-sm font-mono font-semibold border uppercase tracking-wide ${badgeStyles[result.decision]}`}
+                      className={`px-3.5 py-1.5 rounded-full text-sm font-mono font-semibold border uppercase tracking-wide ${badgeStyles[result.decision]}`}
                     >
                       {result.decision}
                     </span>
                   </div>
 
                   <div>
-                    <p className="text-xs font-mono text-[#A1A1AA] mb-2">
+                    <p className="text-xs font-mono text-[#94A3B8] mb-2">
                       MINIMAL EVIDENCE ({result.evidence.length}/5 IDs)
                     </p>
                     <div className="flex flex-wrap gap-2">
-                      {result.evidence.map((id) => (
+                      {result.evidence.map((id, i) => (
                         <span
                           key={id}
-                          className="font-mono text-sm font-semibold px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                          style={{ animationDelay: `${i * 70}ms` }}
+                          className="animate-fade-up font-mono text-sm font-semibold px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/35"
                         >
                           {id}
                         </span>
@@ -473,46 +487,46 @@ export default function ContextWarWorkbench() {
                   </div>
 
                   {result.reasoning && (
-                    <div className="pt-3 border-t border-[#27272A]">
-                      <p className="text-xs font-mono text-[#A1A1AA] mb-1">AUDIT REASONING</p>
-                      <p className="text-sm text-[#D4D4D8] leading-relaxed">{result.reasoning}</p>
+                    <div className="pt-3 border-t border-white/10">
+                      <p className="text-xs font-mono text-[#94A3B8] mb-1">AUDIT REASONING</p>
+                      <p className="text-sm text-[#CBD5E1] leading-relaxed">{result.reasoning}</p>
                     </div>
                   )}
                 </div>
 
                 {score && activeCase && (
-                  <div className="rounded-xl border border-[#27272A] bg-[#111113] p-5 space-y-3">
+                  <div className="animate-fade-up rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-5 space-y-3" style={{ animationDelay: "90ms" }}>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono text-[#A1A1AA]">
+                      <span className="text-xs font-mono text-[#94A3B8]">
                         BENCHMARK SCORE ESTIMATE
                       </span>
-                      <span className="font-mono text-xl font-bold text-white">
+                      <span className="font-mono text-2xl font-bold text-white">
                         {score.total}
-                        <span className="text-xs text-[#71717A] font-normal"> / 100</span>
+                        <span className="text-xs text-[#64748B] font-normal"> / 100</span>
                       </span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-                      <div className="p-3 rounded-lg bg-[#18181B] border border-[#27272A]">
-                        <p className="text-[#A1A1AA]">Decision (40)</p>
+                      <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                        <p className="text-[#94A3B8]">Decision (40)</p>
                         <p className="text-lg font-semibold text-white mt-0.5">{score.decisionPts}</p>
                       </div>
-                      <div className="p-3 rounded-lg bg-[#18181B] border border-[#27272A]">
-                        <p className="text-[#A1A1AA]">Evidence (60)</p>
+                      <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                        <p className="text-[#94A3B8]">Evidence (60)</p>
                         <p className="text-lg font-semibold text-emerald-400 mt-0.5">{score.evidencePts}</p>
                       </div>
                     </div>
-                    <p className="text-[11px] font-mono text-[#71717A]">
+                    <p className="text-[11px] font-mono text-[#64748B]">
                       Expected: {activeCase.expectedDecision} · [{activeCase.expectedEvidence.join(", ")}]
                     </p>
                   </div>
                 )}
 
-                <div className="rounded-xl border border-[#27272A] bg-[#111113] overflow-hidden">
-                  <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#27272A] bg-[#18181B]/60">
-                    <span className="text-xs font-mono text-[#A1A1AA]">Exact API JSON Response</span>
+                <div className="animate-fade-up rounded-2xl border border-white/10 bg-[#0B0B10]/90 overflow-hidden" style={{ animationDelay: "150ms" }}>
+                  <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
+                    <span className="text-xs font-mono text-[#94A3B8]">Exact API JSON Response</span>
                     <button
                       onClick={copyJson}
-                      className="text-xs font-mono text-blue-400 hover:text-blue-300 flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-mono text-blue-400 hover:text-blue-300 flex items-center gap-1 cursor-pointer transition-colors"
                     >
                       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       {copied ? "Copied" : "Copy"}
@@ -534,4 +548,3 @@ export default function ContextWarWorkbench() {
     </div>
   );
 }
-
