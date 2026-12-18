@@ -226,7 +226,7 @@ export default function ContextWarWorkbench() {
   };
 
   return (
-    <div className="min-h-screen text-[#FAFAFA] font-sans selection:bg-blue-500/30">
+    <div className="min-h-screen bg-[#07070A] text-[#FAFAFA] font-sans selection:bg-blue-500/30" style={{ backgroundImage: "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(59,130,246,0.18), transparent), radial-gradient(ellipse 60% 40% at 85% 25%, rgba(139,92,246,0.12), transparent)" }}>
       <header className="border-b border-white/10 bg-[#07070A]/75 backdrop-blur-xl sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -254,7 +254,7 @@ export default function ContextWarWorkbench() {
 
       <main className="max-w-6xl mx-auto px-6 py-8 space-y-6">
         {/* Control Bar */}
-        <section className="animate-fade-up flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-4 shadow-2xl">
+        <section className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-4 shadow-2xl">
           <div className="flex flex-wrap gap-2">
             {SAMPLE_CASES.map((tc, idx) => (
               <button
@@ -311,7 +311,7 @@ export default function ContextWarWorkbench() {
 
         {/* Active Question Banner */}
         {!isCustom && activeCase && (
-          <div key={activeCase.id} className="animate-fade-up bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-5 flex items-start gap-3">
+          <div key={activeCase.id} className="bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-2xl p-5 flex items-start gap-3">
             <Sparkles className="w-5 h-5 text-blue-400 shrink-0 mt-0.5" />
             <div>
               <p className="text-[11px] font-mono uppercase tracking-wider text-blue-300/80">
@@ -323,7 +323,7 @@ export default function ContextWarWorkbench() {
         )}
 
         {isCustom && parsedCustomQuestion && (
-          <div className="animate-fade-up bg-purple-500/[0.06] backdrop-blur-md border border-purple-400/25 rounded-2xl p-5 flex items-start gap-3">
+          <div className="bg-purple-500/[0.06] backdrop-blur-md border border-purple-400/25 rounded-2xl p-5 flex items-start gap-3">
             <Code2 className="w-5 h-5 text-purple-300 shrink-0 mt-0.5" />
             <div>
               <p className="text-[11px] font-mono uppercase tracking-wider text-purple-300">
@@ -338,7 +338,7 @@ export default function ContextWarWorkbench() {
           {/* Left: Document Packet */}
           <div className="lg:col-span-7 space-y-3">
             {isCustom && (
-              <div className="animate-fade-up space-y-2 mb-4">
+              <div className="space-y-2 mb-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-xs font-mono uppercase tracking-wider text-[#94A3B8] flex items-center gap-2">
                     <Code2 className="w-4 h-4 text-purple-400" />
@@ -375,7 +375,7 @@ export default function ContextWarWorkbench() {
                       <div
                         key={doc.id}
                         style={{ animationDelay: `${i * 45}ms` }}
-                        className={`animate-fade-up rounded-2xl border p-4 transition-all duration-300 ${
+                        className={`rounded-2xl border p-4 transition-all duration-300 ${
                           isCited
                             ? "bg-emerald-500/[0.11] border-emerald-400/45 shadow-[0_0_24px_rgba(16,185,129,0.16)] scale-[1.01]"
                             : "bg-white/[0.03] border-white/10 hover:border-white/20"
@@ -403,7 +403,7 @@ export default function ContextWarWorkbench() {
                               <span className="text-[11px] font-mono text-[#64748B]">{doc.date}</span>
                             )}
                             {isCited && (
-                              <span className="text-[11px] font-mono text-emerald-300 flex items-center gap-1 animate-fade-up">
+                              <span className="text-[11px] font-mono text-emerald-300 flex items-center gap-1 ">
                                 <CheckCircle2 className="w-3.5 h-3.5" /> CITED
                               </span>
                             )}
@@ -428,7 +428,7 @@ export default function ContextWarWorkbench() {
             </h2>
 
             {error && (
-              <div className="animate-fade-up rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-sm text-rose-200 flex items-start gap-2.5">
+              <div className="rounded-2xl border border-rose-500/35 bg-rose-500/10 p-4 text-sm text-rose-200 flex items-start gap-2.5">
                 <XCircle className="w-5 h-5 shrink-0 mt-0.5 text-rose-400" />
                 <div>
                   <p className="font-medium">Request Failed</p>
@@ -438,7 +438,7 @@ export default function ContextWarWorkbench() {
             )}
 
             {!result && !error && !loading && (
-              <div className="animate-fade-up rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-10 text-center">
+              <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-10 text-center">
                 <AlertTriangle className="w-8 h-8 text-[#475569] mx-auto mb-3" />
                 <p className="text-sm text-[#94A3B8]">
                   Click <span className="text-white font-medium">Run /api/context-war</span> to execute live Gemini verification and highlight minimal proof citations.
@@ -447,7 +447,7 @@ export default function ContextWarWorkbench() {
             )}
 
             {loading && (
-              <div className="animate-fade-up scan-shimmer rounded-2xl border border-blue-400/25 bg-blue-500/[0.05] p-8 text-center">
+              <div className="scan-shimmer rounded-2xl border border-blue-400/25 bg-blue-500/[0.05] p-8 text-center">
                 <Loader2 className="w-7 h-7 text-blue-400 animate-spin mx-auto mb-3" />
                 <p className="text-sm font-medium text-blue-200">Scanning records for minimal proof...</p>
                 <p className="text-xs text-[#94A3B8] mt-1">Checking policy authority & conflicts</p>
@@ -456,7 +456,7 @@ export default function ContextWarWorkbench() {
 
             {result && !loading && (
               <div className="space-y-4">
-                <div className="animate-fade-up rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-5 space-y-4">
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-5 space-y-4">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono text-[#94A3B8]">DECISION</span>
                     <span className="text-xs font-mono text-[#64748B]">{result.latencyMs} ms</span>
@@ -478,7 +478,7 @@ export default function ContextWarWorkbench() {
                         <span
                           key={id}
                           style={{ animationDelay: `${i * 70}ms` }}
-                          className="animate-fade-up font-mono text-sm font-semibold px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/35"
+                          className="font-mono text-sm font-semibold px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/35"
                         >
                           {id}
                         </span>
@@ -495,7 +495,7 @@ export default function ContextWarWorkbench() {
                 </div>
 
                 {score && activeCase && (
-                  <div className="animate-fade-up rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-5 space-y-3" style={{ animationDelay: "90ms" }}>
+                  <div className="rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-5 space-y-3" style={{ animationDelay: "90ms" }}>
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-mono text-[#94A3B8]">
                         BENCHMARK SCORE ESTIMATE
@@ -521,7 +521,7 @@ export default function ContextWarWorkbench() {
                   </div>
                 )}
 
-                <div className="animate-fade-up rounded-2xl border border-white/10 bg-[#0B0B10]/90 overflow-hidden" style={{ animationDelay: "150ms" }}>
+                <div className="rounded-2xl border border-white/10 bg-[#0B0B10]/90 overflow-hidden" style={{ animationDelay: "150ms" }}>
                   <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-white/[0.03]">
                     <span className="text-xs font-mono text-[#94A3B8]">Exact API JSON Response</span>
                     <button
@@ -548,3 +548,4 @@ export default function ContextWarWorkbench() {
     </div>
   );
 }
+
